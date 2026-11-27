@@ -1,0 +1,8 @@
+[Unit]
+Description=Daily StoryPilot backup
+[Timer]
+OnCalendar=*-*-* 03:15:00
+Persistent=true
+Unit=storypilot-ops@backup.service
+[Install]
+WantedBy=timers.target

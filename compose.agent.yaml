@@ -1,0 +1,44 @@
+x-storage: &storage
+  STORYPILOT_S3_ENDPOINT: ${STORYPILOT_S3_ENDPOINT:-}
+  STORYPILOT_S3_BUCKET: ${STORYPILOT_S3_BUCKET:?set private bucket}
+  AWS_REGION: ${AWS_REGION:-us-east-1}
+  AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+  AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+  AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
+services:
+  app:
+    environment:
+      STORYPILOT_AGENT_ORIGIN: http://127.0.0.1:47833
+      STORYPILOT_AGENT_KEY: ${STORYPILOT_AGENT_KEY:?set STORYPILOT_AGENT_KEY}
+  orchestration:
+    build: ./orchestration
+    restart: unless-stopped
+    network_mode: service:app
+    depends_on:
+      app:
+        condition: service_started
+    environment:
+      <<: *storage
+      SERVER_ADDRESS: 127.0.0.1
+      SERVER_PORT: 47833
+      STORYPILOT_AGENT_KEY: ${STORYPILOT_AGENT_KEY:?set STORYPILOT_AGENT_KEY}
+      STORYPILOT_TEMPORAL_ADDRESS: ${STORYPILOT_TEMPORAL_ADDRESS:?set private Temporal address}
+      STORYPILOT_TEMPORAL_NAMESPACE: ${STORYPILOT_TEMPORAL_NAMESPACE:-default}
+  agent-worker:
+    build: ./agent-worker
+    restart: unless-stopped
+    environment:
+      <<: *storage
+      STORYPILOT_TEMPORAL_ADDRESS: ${STORYPILOT_TEMPORAL_ADDRESS:?set private Temporal address}
+      STORYPILOT_TEMPORAL_NAMESPACE: ${STORYPILOT_TEMPORAL_NAMESPACE:-default}
+      STORYPILOT_LLM_BASE_URL: ${STORYPILOT_LLM_BASE_URL:?set model URL}
+      STORYPILOT_LLM_MODEL: ${STORYPILOT_LLM_MODEL:?set model name}
+      STORYPILOT_LLM_API_KEY: ${STORYPILOT_LLM_API_KEY:-}
+  media-archive:
+    build: ./agent-worker
+    restart: unless-stopped
+    user: "1000:1000"
+    volumes:
+      - workspace:/data:ro
+    environment: *storage
+    command: ["python","media_archive.py","watch","/data"]

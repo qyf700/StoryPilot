@@ -1,0 +1,88 @@
+{
+  "source": "包内原样片剪辑；第二集第 7–9 秒使用返工版原声。无外部模型调用。",
+  "episodes": [
+    {
+      "number": 1,
+      "title": "第 1 集",
+      "film": "960d9c77-5682-4870-a29c-ac424ccc7a49",
+      "filename": "episode-1.mp4"
+    },
+    {
+      "number": 2,
+      "title": "雨夜来客",
+      "film": "8e244ad1-e576-4d09-a837-6b4d9239a642",
+      "filename": "episode-2.mp4"
+    },
+    {
+      "number": 3,
+      "title": "明日的日期",
+      "film": "d3e6529b-83e2-434c-a5c4-20dcc366fd20",
+      "filename": "episode-3.mp4"
+    }
+  ],
+  "metrics": {
+    "seconds": 36,
+    "acceptedSeconds": 36,
+    "acceptedPerMinuteMinor": null,
+    "submissions": 0,
+    "settled": 0,
+    "firstReviewed": 0,
+    "firstUsable": 0,
+    "rechecked": 0,
+    "resolved": 0,
+    "actualPerMinuteMinor": null,
+    "humanDecisions": 4
+  },
+  "events": [
+    {
+      "time": "2026-11-25T12:24:03.618Z",
+      "message": "授权按媒体预算顺序制作",
+      "human": true
+    },
+    {
+      "time": "2026-11-25T12:24:03.686Z",
+      "message": "整集制作已提交 · 第 1 集",
+      "human": false
+    },
+    {
+      "time": "2026-11-25T12:24:05.938Z",
+      "message": "完成第 1 集可审样片",
+      "human": false
+    },
+    {
+      "time": "2026-11-25T12:24:06.019Z",
+      "message": "整集制作已提交 · 雨夜来客",
+      "human": false
+    },
+    {
+      "time": "2026-11-25T12:24:08.994Z",
+      "message": "完成第 2 集可审样片",
+      "human": false
+    },
+    {
+      "time": "2026-11-25T12:24:09.075Z",
+      "message": "整集制作已提交 · 明日的日期",
+      "human": false
+    },
+    {
+      "time": "2026-11-25T12:24:11.914Z",
+      "message": "完成第 3 集可审样片",
+      "human": false
+    },
+    {
+      "time": "2026-11-25T12:24:12.021Z",
+      "message": "登记第 1 集采用版",
+      "human": true
+    },
+    {
+      "time": "2026-11-25T12:24:12.051Z",
+      "message": "登记第 2 集采用版",
+      "human": true
+    },
+    {
+      "time": "2026-11-25T12:24:12.076Z",
+      "message": "登记第 3 集采用版",
+      "human": true
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+name: storypilot
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: storypilot
+      POSTGRES_USER: storypilot
+      POSTGRES_PASSWORD: ${STORYPILOT_DB_PASSWORD:?set STORYPILOT_DB_PASSWORD}
+    volumes:
+      - timeline-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U storypilot -d storypilot"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  timeline:
+    build: ./backend
+    restart: unless-stopped
+    network_mode: service:app
+    depends_on:
+      app:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    environment:
+      STORYPILOT_JDBC_URL: jdbc:postgresql://postgres:5432/storypilot
+      STORYPILOT_DB_USER: storypilot
+      STORYPILOT_DB_PASSWORD: ${STORYPILOT_DB_PASSWORD:?set STORYPILOT_DB_PASSWORD}
+      STORYPILOT_TIMELINE_GATEWAY_KEY: ${STORYPILOT_TIMELINE_GATEWAY_KEY:?set STORYPILOT_TIMELINE_GATEWAY_KEY}
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: ${STORYPILOT_ENV_FILE:-.env}
+    environment:
+      STORYPILOT_DATA_DIR: /var/lib/storypilot
+      STORYPILOT_TIMELINE_URL: http://127.0.0.1:47832
+      STORYPILOT_TIMELINE_REQUIRED: "1"
+      STORYPILOT_TIMELINE_GATEWAY_KEY: ${STORYPILOT_TIMELINE_GATEWAY_KEY:?set STORYPILOT_TIMELINE_GATEWAY_KEY}
+      STORYPILOT_BIND_HOST: 0.0.0.0
+      STORYPILOT_PORT: 47831
+      STORYPILOT_PUBLIC_ORIGIN: https://${STORYPILOT_DOMAIN:?set STORYPILOT_DOMAIN}
+      STORYPILOT_INVITE_MODE: ${STORYPILOT_INVITE_MODE:-managed}
+      STORYPILOT_RELEASE_PROFILE: ${STORYPILOT_RELEASE_PROFILE:-production}
+    volumes:
+      - workspace:/var/lib/storypilot
+    healthcheck:
+      test: ["CMD", "node", "-e", "const h=new URL(process.env.STORYPILOT_PUBLIC_ORIGIN).host;require('node:http').get('http://127.0.0.1:47831/api/readiness',{headers:{Host:h}},r=>{r.resume();process.exitCode=r.statusCode===200?0:1}).on('error',()=>{process.exitCode=1})"]
+      interval: 20s
+      timeout: 4s
+      retries: 3
+      start_period: 10s
+    stop_grace_period: 9m
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_started
+        restart: true
+    environment:
+      STORYPILOT_DOMAIN: ${STORYPILOT_DOMAIN:?set STORYPILOT_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+volumes:
+  timeline-data:
+  workspace:
+  caddy-data:
+  caddy-config:

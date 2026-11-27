@@ -1,0 +1,11 @@
+.env
+.env.*
+data
+node_modules
+timeline-web/dist
+.git
+*.zip
+*.log
+**/target
+**/__pycache__
+**/node_modules

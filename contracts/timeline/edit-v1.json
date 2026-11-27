@@ -1,0 +1,47 @@
+{
+  "catalog": {
+    "shots": ["shot-r1", "shot-r2"],
+    "media": [
+      {"id":"video1","kind":"video","length":300},
+      {"id":"audio1","kind":"audio","length":48000},
+      {"id":"music1","kind":"audio","length":48000}
+    ]
+  },
+  "initial": {
+    "clips": [
+      {"clipId":"c1","shotRevisionId":"shot-r1","videoVersionId":"video1","sourceInFrame":15,"sourceOutFrame":195,"originalAudio":"mute"},
+      {"clipId":"c2","shotRevisionId":"shot-r2","videoVersionId":"video1","sourceInFrame":0,"sourceOutFrame":60,"originalAudio":"source"}
+    ],
+    "dialogue": [
+      {"itemId":"voice1","clipId":"c1","lineId":"line1","audioVersionId":"audio1","offsetSamples":192000,"sourceInSamples":0,"trimSamples":48000,"gain":100}
+    ],
+    "cues": [
+      {"cueId":"cue1","clipId":"c1","lineId":"line1","startMs":4000,"endMs":5000,"text":"片段字幕","styleId":"default"}
+    ],
+    "music": [
+      {"itemId":"music-item","audioVersionId":"music1","startSamples":0,"sourceInSamples":0,"durationSamples":384000,"gain":20,"muted":false,"loop":true}
+    ],
+    "originalGain": 100
+  },
+  "commands": [
+    {"type":"splitClip","clipId":"c1","atFrame":120,"newClipId":"c3"},
+    {"type":"moveClip","clipId":"c3","index":2}
+  ],
+  "expected": {
+    "clips": [
+      {"clipId":"c1","shotRevisionId":"shot-r1","videoVersionId":"video1","sourceInFrame":15,"sourceOutFrame":135,"originalAudio":"mute"},
+      {"clipId":"c2","shotRevisionId":"shot-r2","videoVersionId":"video1","sourceInFrame":0,"sourceOutFrame":60,"originalAudio":"source"},
+      {"clipId":"c3","shotRevisionId":"shot-r1","videoVersionId":"video1","sourceInFrame":135,"sourceOutFrame":195,"originalAudio":"mute"}
+    ],
+    "dialogue": [
+      {"itemId":"voice1","clipId":"c3","lineId":"line1","audioVersionId":"audio1","offsetSamples":0,"sourceInSamples":0,"trimSamples":48000,"gain":100}
+    ],
+    "cues": [
+      {"cueId":"cue1","clipId":"c3","lineId":"line1","startMs":0,"endMs":1000,"text":"片段字幕","styleId":"default"}
+    ],
+    "music": [
+      {"itemId":"music-item","audioVersionId":"music1","startSamples":0,"sourceInSamples":0,"durationSamples":384000,"gain":20,"muted":false,"loop":true}
+    ],
+    "originalGain": 100
+  }
+}

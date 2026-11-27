@@ -1,0 +1,11 @@
+server:
+  address: ${STORYPILOT_TIMELINE_BIND:127.0.0.1}
+  port: ${STORYPILOT_TIMELINE_PORT:47832}
+spring:
+  datasource:
+    url: ${STORYPILOT_JDBC_URL:jdbc:postgresql://127.0.0.1:5432/storypilot}
+    username: ${STORYPILOT_DB_USER:storypilot}
+    password: ${STORYPILOT_DB_PASSWORD:}
+  session:
+    jdbc:
+      initialize-schema: never

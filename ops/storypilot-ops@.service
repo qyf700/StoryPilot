@@ -1,0 +1,11 @@
+[Unit]
+Description=StoryPilot %i
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/storypilot
+EnvironmentFile=/etc/storypilot-ops.env
+ExecStart=/bin/bash /opt/storypilot/ops/storypilot-ops.sh %i
+TimeoutStartSec=2h

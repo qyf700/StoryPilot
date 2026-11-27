@@ -1,0 +1,10 @@
+data/
+.env
+.env.local
+node_modules/
+*.log
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+timeline-web/node_modules/
+timeline-web/dist/

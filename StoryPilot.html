@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StoryPilot · 剧情改版台</title><link rel="stylesheet" href="public/continuity.css"><script defer src="public/continuity.js"></script></head>
+<body><header><strong>StoryPilot</strong><span>剧情改版台</span><label class="file">打开工程<input type="file" id="open" accept=".json"></label><button id="save">保存工程</button></header>
+<main><section class="editor"><h1>从第一版分镜改出第二版</h1><p>把道具交给另一个人后，哪些镜头还接得上？先用《旧账》试一次，或直接把下方内容换成自己的剧本。</p>
+<label>片名<input id="title" maxlength="80"></label><label>第一版分镜 · 每行一个镜头<textarea id="script" rows="7" maxlength="12000"></textarea></label>
+<div class="row"><label>跟踪道具<input id="prop" maxlength="30"></label><label>角色 · 逗号分隔<input id="cast" maxlength="150"></label></div>
+<div class="row"><label>修改哪一镜<select id="target"></select></label><label>改后谁持有道具<select id="owner"></select></label></div>
+<label>这一镜改成什么<textarea id="change" rows="2" maxlength="400"></textarea></label><button class="primary" id="analyze">检查后续镜头</button>
+</section><section class="review"><h2>返工清单</h2><p id="status" role="status">尚未检查。试试让顾客把账本藏起来。</p><div id="issues"></div><button id="adopt" hidden>采用为第二版</button>
+<section id="delivery"><h2>分镜预演</h2><div class="row"><select id="version" aria-label="预演版本"><option value="0">第一版</option><option value="1" disabled>第二版</option></select><button id="play">播放</button></div>
+<canvas width="360" height="640" aria-label="竖屏分镜文字预演"></canvas><p id="position"></p>
+<div class="row"><button id="export">导出无声预演视频</button><button id="text">导出分镜文本</button><button id="studio" hidden>将此版建为工作台工程</button></div><p id="progress" role="status"></p></section>
+</section></main></body></html>

@@ -1,0 +1,21 @@
+{
+  "name": "storypilot",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/server.mjs",
+    "demo:local": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/local-demo.mjs",
+    "demo:series": "node --disable-warning=ExperimentalWarning scripts/demo-series.mjs",
+    "demo:film": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/reproduce-photo-studio.mjs",
+    "build:timeline": "npm --prefix timeline-web run build",
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "eval:pilot": "node evaluation/pilot/run.mjs",
+    "eval:director": "node evaluation/director.mjs",
+    "test:browser": "node --disable-warning=ExperimentalWarning scripts/verify-browser.mjs",
+    "test:timeline-browser": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/verify-timeline-browser.mjs",
+    "smoke:deploy": "node --env-file-if-exists=.env scripts/deploy-smoke.mjs"
+  }
+}

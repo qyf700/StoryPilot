@@ -1,0 +1,8 @@
+[Unit]
+Description=StoryPilot health and backup age
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Unit=storypilot-ops@monitor.service
+[Install]
+WantedBy=timers.target
